@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap');
+        
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #533483);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ANIMATIONS GLOBALES */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes dance {
+    0% { transform: scale(1) rotate(-8deg); }
+    100% { transform: scale(1.2) rotate(8deg); }
+}
+
+@keyframes colorChange {
+    0%, 100% { filter: drop-shadow(0 0 20px #ffd700); }
+    50% { filter: drop-shadow(0 0 25px #ff1493); }
+}
+
+@keyframes shineText {
+    to { background-position: 200% center; }
+}
+
+@keyframes rotate {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes gradientBtn {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(600px) rotate(720deg); opacity: 0; }
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* STARS */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+    z-index: 0;
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    font-size: 28px;
+    animation: float 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px currentColor);
+    z-index: 1;
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    box-shadow: 
+        0 8px 32px rgba(31, 38, 135, 0.37),
+        0 0 40px rgba(138, 43, 226, 0.5),
+        inset 0 0 20px rgba(255,255,255,0.1);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 10;
+    max-width: 420px;
+    width: 90%;
+    padding: 2rem;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-20px) scale(1.02);
+    box-shadow: 
+        0 15px 40px rgba(31, 38, 135, 0.5),
+        0 0 60px rgba(255, 105, 180, 0.6);
+}
+
+/* ICON GLOW */
+.icon-glow {
+    font-size: 5rem;
+    background: linear-gradient(45deg, #ffd700, #ff69b4, #8a2be2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: dance 1s infinite alternate, colorChange 4s infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+    transform-origin: center;
+    margin-bottom: 1.5rem;
+}
+
+/* TITLE */
+.title-text {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(to right, #fff, #f093fb, #f5576c, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shineText 3s linear infinite;
+    text-shadow: 0 0 20px rgba(240, 147, 251, 0.5);
+    margin-bottom: 0.5rem;
+}
+
+/* SUBTITLE */
+.subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+}
+
+/* QUOTE BOX */
+.quote-box {
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.quote-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 10s linear infinite;
+}
+
+.quote-box .content {
+    position: relative;
+    z-index: 10;
+}
+
+.quote-box p:first-child {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+.quote-box p:last-child {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    margin-top: 0.3rem;
+}
+
+/* BUTTON */
+.btn-magic {
+    background: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0, #ff0080);
+    background-size: 300% 300%;
+    animation: gradientBtn 3s ease infinite;
+    box-shadow: 
+        0 5px 15px rgba(255, 0, 128, 0.4),
+        0 0 30px rgba(255, 0, 128, 0.4),
+        inset 0 0 10px rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-magic:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 8px 25px rgba(255, 0, 128, 0.6),
+        0 0 50px rgba(255, 0, 128, 0.6);
+}
+
+/* MESSAGE */
+.message-text {
+    font-size: 1.4rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ffd700, #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    margin-top: 1.5rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* CONFETTI */
+.confetti {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    animation: confettiFall 4s ease-in forwards;
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.heartbeat {
+    animation: heartbeat 1s infinite;
+    display: inline-block;
+}
+
+
